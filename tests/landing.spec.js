@@ -27,27 +27,47 @@ test("has no horizontal overflow", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 });
 
+test("Plan Review Publish showcase switches real WAVE views", async ({ page }) => {
+  await page.goto("/#features");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(3);
+  await expect(page.getByRole("tab", { name: /Plan/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#workflow-panel-plan img")).toHaveAttribute("src", "/wave-workflow-plan.png");
+
+  await page.getByRole("tab", { name: /Review/ }).click();
+  await expect(page.getByRole("tab", { name: /Review/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#workflow-panel-review")).toBeVisible();
+  await expect(page.locator("#workflow-panel-plan")).toBeHidden();
+
+  await page.getByRole("tab", { name: /Review/ }).press("ArrowRight");
+  await expect(page.getByRole("tab", { name: /Publish/ })).toBeFocused();
+  await expect(page.getByRole("tab", { name: /Publish/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#workflow-panel-publish img")).toHaveAttribute("src", "/wave-workflow-publish.png");
+});
+
 test("uses fitted screenshot frames and readable typography", async ({ page }) => {
   await page.goto("/");
   const styles = await page.evaluate(() => {
     const computed = (selector) => getComputedStyle(document.querySelector(selector));
     const overview = document.querySelector(".screenshot-overview");
-    const planner = document.querySelector(".screenshot-planner");
+    const workflow = document.querySelector(".workflow-media");
     return {
       heroWeight: Number(computed("h1").fontWeight),
       sectionWeight: Number(computed(".statement h2").fontWeight),
       descriptionWeight: Number(computed(".feature-item p").fontWeight),
       overviewClipped: overview.scrollHeight > overview.clientHeight,
-      plannerClipped: planner.scrollHeight > planner.clientHeight,
       overviewOverflow: computed(".screenshot-overview").overflow,
-      plannerOverflow: computed(".screenshot-planner").overflow,
+      workflowRatio: Number((workflow.clientWidth / workflow.clientHeight).toFixed(2)),
+      workflowOverflow: computed(".workflow-media").overflow,
+      contactBackground: computed(".contact-section").backgroundColor,
     };
   });
   expect(styles.heroWeight).toBeGreaterThanOrEqual(600);
   expect(styles.sectionWeight).toBeGreaterThanOrEqual(600);
   expect(styles.descriptionWeight).toBeGreaterThanOrEqual(500);
   expect(styles.overviewClipped).toBeTruthy();
-  expect(styles.plannerClipped).toBeTruthy();
   expect(styles.overviewOverflow).toBe("hidden");
-  expect(styles.plannerOverflow).toBe("hidden");
+  expect(styles.workflowRatio).toBeGreaterThan(1.7);
+  expect(styles.workflowOverflow).toBe("hidden");
+  expect(styles.contactBackground).toBe("rgb(22, 60, 57)");
 });

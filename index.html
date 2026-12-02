@@ -44,15 +44,18 @@
       <section class="hero section-shell">
         <div class="hero-copy reveal">
           <p class="eyebrow"><span></span> A Webster Solutions product</p>
-          <h1>Growth work,<br />in one rhythm.</h1>
+          <h1>Growth work,<br /><span>in one rhythm.</span></h1>
           <p class="hero-lede">WAVE brings content planning, publishing workflows and business development into one focused workspace, so your team knows what’s moving and what needs attention.</p>
           <a class="button button-primary" href="#contact">Get in Touch <span aria-hidden="true">↗</span></a>
+          <div class="hero-capabilities" aria-label="WAVE capabilities">
+            <span>Content planning</span><span>Approval workflows</span><span>Growth execution</span>
+          </div>
         </div>
         <div class="hero-note reveal">
           <p>Built for the work between<br />the idea and the outcome.</p>
           <span>01 / Focus</span>
         </div>
-        <figure class="product-frame reveal">
+        <figure class="product-frame hero-product reveal">
           <div class="frame-bar">
             <div><i></i><i></i><i></i></div>
             <span>WAVE workspace</span>
@@ -77,35 +80,33 @@
           <p class="section-index">02 — What WAVE does</p>
           <h2>One clear view of the work<br />that drives growth.</h2>
         </div>
-        <div class="feature-layout">
-          <figure class="feature-visual reveal">
-            <div class="screenshot-window screenshot-planner">
-              <img src="/wave-planner.png" alt="WAVE weekly planner showing multi-platform content and activity management" />
-            </div>
-            <figcaption><span>Weekly planner</span><span>Plan · Review · Publish</span></figcaption>
-          </figure>
-          <div class="feature-list">
-            <article class="feature-item reveal">
-              <span>01</span>
-              <div><h3>Plan content with clarity</h3><p>Map ideas, campaigns and publishing activity across a shared weekly and monthly view.</p></div>
+        <div class="workflow-showcase reveal">
+          <div class="workflow-tabs" role="tablist" aria-label="How WAVE works">
+            <button type="button" role="tab" id="workflow-tab-plan" aria-selected="true" aria-controls="workflow-panel-plan" tabindex="0" data-workflow-tab="plan"><span>01</span>Plan</button>
+            <button type="button" role="tab" id="workflow-tab-review" aria-selected="false" aria-controls="workflow-panel-review" tabindex="-1" data-workflow-tab="review"><span>02</span>Review</button>
+            <button type="button" role="tab" id="workflow-tab-publish" aria-selected="false" aria-controls="workflow-panel-publish" tabindex="-1" data-workflow-tab="publish"><span>03</span>Publish</button>
+          </div>
+          <div class="workflow-panels">
+            <article class="workflow-panel active" id="workflow-panel-plan" role="tabpanel" aria-labelledby="workflow-tab-plan" data-workflow-panel="plan">
+              <div class="workflow-copy"><p>Step 01</p><h3>Turn ideas into a clear plan.</h3><span>Define the topic, format, objective and publishing date without starting in a spreadsheet.</span><small>Real WAVE interface</small></div>
+              <div class="workflow-media"><img src="/wave-workflow-plan.png" alt="WAVE Plan Content interface for defining content details" /></div>
             </article>
-            <article class="feature-item reveal">
-              <span>02</span>
-              <div><h3>Manage every channel together</h3><p>Coordinate content across LinkedIn, Instagram, Facebook, X, YouTube and your website.</p></div>
+            <article class="workflow-panel" id="workflow-panel-review" role="tabpanel" aria-labelledby="workflow-tab-review" data-workflow-panel="review" hidden>
+              <div class="workflow-copy"><p>Step 02</p><h3>Keep reviews and priorities visible.</h3><span>Surface follow-ups, publishing updates and work that needs attention in one shared view.</span><small>Real WAVE interface</small></div>
+              <div class="workflow-media"><img src="/wave-workflow-review.png" alt="WAVE notifications showing follow-ups and publishing updates" /></div>
             </article>
-            <article class="feature-item reveal">
-              <span>03</span>
-              <div><h3>Move from draft to approval</h3><p>Keep production, review and publishing status visible without chasing updates.</p></div>
-            </article>
-            <article class="feature-item reveal">
-              <span>04</span>
-              <div><h3>Keep growth activity moving</h3><p>Plan outreach, follow-ups, partnerships and business development alongside marketing.</p></div>
-            </article>
-            <article class="feature-item feature-planned reveal">
-              <span>05</span>
-              <div><h3>AI-powered assistance <em>Planned</em></h3><p>Future capabilities will help teams draft, organise and automate repetitive workflow steps.</p></div>
+            <article class="workflow-panel" id="workflow-panel-publish" role="tabpanel" aria-labelledby="workflow-tab-publish" data-workflow-panel="publish" hidden>
+              <div class="workflow-copy"><p>Step 03</p><h3>See every channel move together.</h3><span>Track each destination and publishing status while keeping one connected content plan.</span><small>Real WAVE interface</small></div>
+              <div class="workflow-media"><img src="/wave-workflow-publish.png" alt="WAVE weekly publishing planner across multiple channels" /></div>
             </article>
           </div>
+        </div>
+        <div class="feature-list feature-grid">
+          <article class="feature-item reveal"><span>01</span><div><h3>Plan content with clarity</h3><p>Map ideas, campaigns and publishing activity across weekly and monthly views.</p></div></article>
+          <article class="feature-item reveal"><span>02</span><div><h3>Manage every channel together</h3><p>Coordinate LinkedIn, Instagram, Facebook, X, YouTube and your website.</p></div></article>
+          <article class="feature-item reveal"><span>03</span><div><h3>Move from draft to approval</h3><p>Keep production, review and publishing status visible without chasing updates.</p></div></article>
+          <article class="feature-item reveal"><span>04</span><div><h3>Keep growth activity moving</h3><p>Plan outreach, follow-ups, partnerships and business development alongside marketing.</p></div></article>
+          <article class="feature-item feature-planned reveal"><span>05</span><div><h3>AI-powered assistance <em>Planned</em></h3><p>Future capabilities will help organise and automate repetitive workflow steps.</p></div></article>
         </div>
       </section>
 
@@ -124,27 +125,29 @@
         </div>
       </section>
 
-      <section class="contact section-shell" id="contact">
-        <div class="contact-intro reveal">
-          <p class="section-index">04 — Start a conversation</p>
-          <h2>Could WAVE fit<br />your workflow?</h2>
-          <p>Tell us how your team currently plans content and growth work. We’ll explore whether WAVE is the right fit.</p>
-          <a href="mailto:info@webster.co.in">info@webster.co.in <span aria-hidden="true">↗</span></a>
+      <section class="contact-section" id="contact">
+        <div class="contact section-shell">
+          <div class="contact-intro reveal">
+            <p class="section-index">04 — Start a conversation</p>
+            <h2>Could WAVE fit<br />your workflow?</h2>
+            <p>Tell us how your team currently plans content and growth work. We’ll explore whether WAVE is the right fit.</p>
+            <a href="mailto:info@webster.co.in">info@webster.co.in <span aria-hidden="true">↗</span></a>
+          </div>
+          <form class="enquiry-form reveal" id="enquiry-form" novalidate>
+            <div class="form-row">
+              <label><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="100" placeholder="Your name" /></label>
+              <label><span>Work Email</span><input type="email" name="email" autocomplete="email" required maxlength="160" placeholder="you@company.com" /></label>
+            </div>
+            <label><span>Company Name</span><input type="text" name="company" autocomplete="organization" required maxlength="140" placeholder="Your company" /></label>
+            <label><span>Message</span><textarea name="message" required minlength="10" maxlength="2000" rows="5" placeholder="Tell us a little about your team and workflow"></textarea></label>
+            <label class="honey" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            <input type="hidden" name="startedAt" />
+            <div class="form-footer">
+              <p id="form-status" role="status" aria-live="polite">We’ll only use these details to respond to your enquiry.</p>
+              <button class="button button-primary" type="submit">Send Enquiry <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
         </div>
-        <form class="enquiry-form reveal" id="enquiry-form" novalidate>
-          <div class="form-row">
-            <label><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="100" placeholder="Your name" /></label>
-            <label><span>Work Email</span><input type="email" name="email" autocomplete="email" required maxlength="160" placeholder="you@company.com" /></label>
-          </div>
-          <label><span>Company Name</span><input type="text" name="company" autocomplete="organization" required maxlength="140" placeholder="Your company" /></label>
-          <label><span>Message</span><textarea name="message" required minlength="10" maxlength="2000" rows="5" placeholder="Tell us a little about your team and workflow"></textarea></label>
-          <label class="honey" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-          <input type="hidden" name="startedAt" />
-          <div class="form-footer">
-            <p id="form-status" role="status" aria-live="polite">We’ll only use these details to respond to your enquiry.</p>
-            <button class="button button-primary" type="submit">Send Enquiry <span aria-hidden="true">↗</span></button>
-          </div>
-        </form>
       </section>
     </main>
 
