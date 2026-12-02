@@ -26,3 +26,28 @@ test("has no horizontal overflow", async ({ page }) => {
   await page.goto("/");
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 });
+
+test("uses fitted screenshot frames and readable typography", async ({ page }) => {
+  await page.goto("/");
+  const styles = await page.evaluate(() => {
+    const computed = (selector) => getComputedStyle(document.querySelector(selector));
+    const overview = document.querySelector(".screenshot-overview");
+    const planner = document.querySelector(".screenshot-planner");
+    return {
+      heroWeight: Number(computed("h1").fontWeight),
+      sectionWeight: Number(computed(".statement h2").fontWeight),
+      descriptionWeight: Number(computed(".feature-item p").fontWeight),
+      overviewClipped: overview.scrollHeight > overview.clientHeight,
+      plannerClipped: planner.scrollHeight > planner.clientHeight,
+      overviewOverflow: computed(".screenshot-overview").overflow,
+      plannerOverflow: computed(".screenshot-planner").overflow,
+    };
+  });
+  expect(styles.heroWeight).toBeGreaterThanOrEqual(600);
+  expect(styles.sectionWeight).toBeGreaterThanOrEqual(600);
+  expect(styles.descriptionWeight).toBeGreaterThanOrEqual(500);
+  expect(styles.overviewClipped).toBeTruthy();
+  expect(styles.plannerClipped).toBeTruthy();
+  expect(styles.overviewOverflow).toBe("hidden");
+  expect(styles.plannerOverflow).toBe("hidden");
+});
