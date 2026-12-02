@@ -56,8 +56,8 @@ h1 { margin: 0; font-size: clamp(60px, 7.3vw, 108px); font-weight: 600; letter-s
 .frame-state i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #5d9568; margin: 0 5px 1px 0; }
 .screenshot-window { overflow: hidden; background: #f4f6f2; }
 .screenshot-window img { width: 100%; max-width: none; background: #f4f6f2; }
-.screenshot-overview { aspect-ratio: 1280 / 850; }
-.screenshot-planner { aspect-ratio: 1280 / 1788; }
+.screenshot-overview,
+.screenshot-planner { aspect-ratio: 1280 / 741; }
 
 .statement { background: var(--paper); }
 .statement-grid { display: grid; grid-template-columns: 240px minmax(400px, 1fr) minmax(260px, 420px); gap: 55px; align-items: end; padding-block: 120px; }
