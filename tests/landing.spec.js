@@ -27,47 +27,35 @@ test("has no horizontal overflow", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 });
 
-test("Plan Review Publish showcase switches real WAVE views", async ({ page }) => {
+test("presents current WAVE product views without interactive chrome", async ({ page }) => {
   await page.goto("/#features");
-  const tabs = page.getByRole("tab");
-  await expect(tabs).toHaveCount(3);
-  await expect(page.getByRole("tab", { name: /Plan/ })).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator("#workflow-panel-plan img")).toHaveAttribute("src", "/wave-workflow-plan.png");
-
-  await page.getByRole("tab", { name: /Review/ }).click();
-  await expect(page.getByRole("tab", { name: /Review/ })).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator("#workflow-panel-review")).toBeVisible();
-  await expect(page.locator("#workflow-panel-plan")).toBeHidden();
-
-  await page.getByRole("tab", { name: /Review/ }).press("ArrowRight");
-  await expect(page.getByRole("tab", { name: /Publish/ })).toBeFocused();
-  await expect(page.getByRole("tab", { name: /Publish/ })).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator("#workflow-panel-publish img")).toHaveAttribute("src", "/wave-workflow-publish.png");
+  await expect(page.getByRole("tab")).toHaveCount(0);
+  await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/wave-dashboard.png");
+  await expect(page.locator(".feature-product img")).toHaveAttribute("src", "/wave-content-studio.png");
+  await expect(page.locator(".frame-bar")).toHaveCount(0);
 });
 
-test("uses fitted screenshot frames and readable typography", async ({ page }) => {
+test("keeps screenshots proportional and typography readable", async ({ page }) => {
   await page.goto("/");
   const styles = await page.evaluate(() => {
     const computed = (selector) => getComputedStyle(document.querySelector(selector));
-    const overview = document.querySelector(".screenshot-overview");
-    const workflow = document.querySelector(".workflow-media");
+    const overview = document.querySelector(".hero-product img");
+    const contentStudio = document.querySelector(".feature-product img");
     return {
       heroWeight: Number(computed("h1").fontWeight),
-      sectionWeight: Number(computed(".statement h2").fontWeight),
+      sectionWeight: Number(computed(".section-heading h2").fontWeight),
       descriptionWeight: Number(computed(".feature-item p").fontWeight),
-      overviewClipped: overview.scrollHeight > overview.clientHeight,
-      overviewOverflow: computed(".screenshot-overview").overflow,
-      workflowRatio: Number((workflow.clientWidth / workflow.clientHeight).toFixed(2)),
-      workflowOverflow: computed(".workflow-media").overflow,
+      overviewRatioDifference: Math.abs((overview.clientWidth / overview.clientHeight) - (overview.naturalWidth / overview.naturalHeight)),
+      contentRatioDifference: Math.abs((contentStudio.clientWidth / contentStudio.clientHeight) - (contentStudio.naturalWidth / contentStudio.naturalHeight)),
+      overviewObjectFit: computed(".hero-product img").objectFit,
       contactBackground: computed(".contact-section").backgroundColor,
     };
   });
   expect(styles.heroWeight).toBeGreaterThanOrEqual(600);
   expect(styles.sectionWeight).toBeGreaterThanOrEqual(600);
-  expect(styles.descriptionWeight).toBeGreaterThanOrEqual(500);
-  expect(styles.overviewClipped).toBeTruthy();
-  expect(styles.overviewOverflow).toBe("hidden");
-  expect(styles.workflowRatio).toBeGreaterThan(1.7);
-  expect(styles.workflowOverflow).toBe("hidden");
+  expect(styles.descriptionWeight).toBeGreaterThanOrEqual(400);
+  expect(styles.overviewRatioDifference).toBeLessThan(0.02);
+  expect(styles.contentRatioDifference).toBeLessThan(0.02);
+  expect(styles.overviewObjectFit).toBe("fill");
   expect(styles.contactBackground).toBe("rgb(22, 60, 57)");
 });
