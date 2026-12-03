@@ -48,6 +48,8 @@ test("keeps screenshots proportional and typography readable", async ({ page }) 
       overviewRatioDifference: Math.abs((overview.clientWidth / overview.clientHeight) - (overview.naturalWidth / overview.naturalHeight)),
       contentRatioDifference: Math.abs((contentStudio.clientWidth / contentStudio.clientHeight) - (contentStudio.naturalWidth / contentStudio.naturalHeight)),
       overviewObjectFit: computed(".hero-product img").objectFit,
+      overviewWidth: overview.clientWidth,
+      contentWidth: contentStudio.clientWidth,
       contactBackground: computed(".contact-section").backgroundColor,
     };
   });
@@ -57,5 +59,7 @@ test("keeps screenshots proportional and typography readable", async ({ page }) 
   expect(styles.overviewRatioDifference).toBeLessThan(0.02);
   expect(styles.contentRatioDifference).toBeLessThan(0.02);
   expect(styles.overviewObjectFit).toBe("fill");
+  expect(styles.overviewWidth).toBeLessThanOrEqual(1020);
+  expect(styles.contentWidth).toBeLessThanOrEqual(900);
   expect(styles.contactBackground).toBe("rgb(22, 60, 57)");
 });
