@@ -30,8 +30,8 @@ test("has no horizontal overflow", async ({ page }) => {
 test("presents current WAVE product views without interactive chrome", async ({ page }) => {
   await page.goto("/#features");
   await expect(page.getByRole("tab")).toHaveCount(0);
-  await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/wave-overview-complete.png");
-  await expect(page.locator(".feature-product img")).toHaveAttribute("src", "/wave-content-studio-complete.png");
+  await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/wave-overview-aligned.png");
+  await expect(page.locator(".feature-product img")).toHaveAttribute("src", "/wave-content-studio-aligned.png");
   await expect(page.locator(".frame-bar")).toHaveCount(0);
 });
 
@@ -50,6 +50,8 @@ test("keeps screenshots proportional and typography readable", async ({ page }) 
       overviewObjectFit: computed(".hero-product img").objectFit,
       overviewWidth: overview.clientWidth,
       contentWidth: contentStudio.clientWidth,
+      overviewCenterOffset: Math.abs((overview.getBoundingClientRect().left + overview.clientWidth / 2) - window.innerWidth / 2),
+      contentCenterOffset: Math.abs((contentStudio.getBoundingClientRect().left + contentStudio.clientWidth / 2) - window.innerWidth / 2),
       contactBackground: computed(".contact-section").backgroundColor,
     };
   });
@@ -61,5 +63,7 @@ test("keeps screenshots proportional and typography readable", async ({ page }) 
   expect(styles.overviewObjectFit).toBe("fill");
   expect(styles.overviewWidth).toBeLessThanOrEqual(900);
   expect(styles.contentWidth).toBeLessThanOrEqual(760);
+  expect(styles.overviewCenterOffset).toBeLessThan(2);
+  expect(styles.contentCenterOffset).toBeLessThan(2);
   expect(styles.contactBackground).toBe("rgb(22, 60, 57)");
 });
