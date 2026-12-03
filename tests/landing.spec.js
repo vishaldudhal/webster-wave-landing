@@ -30,8 +30,8 @@ test("has no horizontal overflow", async ({ page }) => {
 test("presents current WAVE product views without interactive chrome", async ({ page }) => {
   await page.goto("/#features");
   await expect(page.getByRole("tab")).toHaveCount(0);
-  await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/wave-overview-aligned.png");
-  await expect(page.locator(".feature-product img")).toHaveAttribute("src", "/wave-content-studio-aligned.png");
+  await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/wave-overview-sidebar-bottom.png");
+  await expect(page.locator(".feature-product img")).toHaveAttribute("src", "/wave-content-studio-sidebar-bottom.png");
   await expect(page.locator(".frame-bar")).toHaveCount(0);
 });
 
