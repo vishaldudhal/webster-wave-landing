@@ -80,6 +80,8 @@ test("keeps screenshots proportional and typography readable", async ({ page }) 
   expect(styles.navBackground).not.toBe("rgba(0, 0, 0, 0)");
   expect(styles.navBackdrop).toContain("blur");
   expect(styles.contactBackground).toBe("rgb(22, 60, 57)");
-  await expect(page.locator(".contact-wordmark")).toHaveAttribute("src", "/brand/wave-momentum-lockup-light.svg");
+  await expect(page.getByRole("heading", { name: "Could WAVE fit your workflow?" })).toBeVisible();
+  await expect(page.locator(".contact-headline-wordmark img")).toHaveAttribute("src", "/brand/wave-momentum-lockup-light.svg");
+  await expect(page.locator(".contact-wordmark")).toHaveCount(0);
   await expect(page.locator(".contact-watermark")).toHaveCount(0);
 });

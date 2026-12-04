@@ -92,9 +92,10 @@ h1 { margin: 0; font-size: clamp(58px, 7.4vw, 100px); font-weight: 600; letter-s
 .contact-section { position: relative; overflow: hidden; background: var(--forest); color: #f7f5ec; }
 .contact { position: relative; display: grid; grid-template-columns: .82fr 1.18fr; gap: 94px; padding-block: 104px; }
 .contact .section-index { color: #aac2b5; }
+.contact-headline-wordmark { display: inline-block; width: 2.88em; height: .6em; overflow: hidden; vertical-align: -.015em; }
+.contact-headline-wordmark img { width: auto; max-width: none; height: 100%; }
 .contact-intro > p:not(.section-index) { max-width: 450px; margin: 28px 0 30px; color: #cad8d2; font-size: 14px; line-height: 1.85; }
 .contact-intro > a { display: inline-block; border-bottom: 1px solid #a9c2b5; padding-bottom: 5px; font-size: 13px; font-weight: 600; }
-.contact-wordmark { width: 190px; margin-top: 46px; }
 .enquiry-form { border-radius: 8px; background: var(--paper); padding: 38px 40px 34px; color: var(--ink); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .enquiry-form label { display: block; margin-bottom: 27px; }
@@ -168,7 +169,6 @@ footer { background: var(--forest-deep); color: #eff2e9; }
   .audience-grid article, .audience-grid article:not(:first-child) { border-right: 0; border-top: 1px solid rgba(22,60,57,.2); padding: 23px 0 26px; }
   .audience-grid h3 { margin: 24px 0 9px; }
   .contact { display: block; padding-block: 84px; }
-  .contact-wordmark { width: 172px; margin-top: 38px; }
   .enquiry-form { margin-top: 52px; padding: 30px 23px 26px; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
   .form-footer { align-items: stretch; flex-direction: column; }
