@@ -43,6 +43,19 @@ test("presents a compact, accessible product showcase", async ({ page }) => {
   await expect(tabs.nth(4)).toHaveAttribute("aria-selected", "true");
 });
 
+test("autoplays the showcase and pauses for visitor attention", async ({ page }) => {
+  await page.goto("/#features");
+  const showcase = page.locator("[data-showcase]");
+  const tabs = page.getByRole("tab");
+  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true", { timeout: 7500 });
+  await showcase.hover();
+  await page.waitForTimeout(6800);
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("button", { name: "Next feature" }).click();
+  await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
+});
+
 test("keeps screenshots proportional and typography readable", async ({ page }) => {
   await page.goto("/");
   const styles = await page.evaluate(() => {
@@ -54,6 +67,8 @@ test("keeps screenshots proportional and typography readable", async ({ page }) 
       descriptionWeight: Number(computed(".showcase-copy p").fontWeight),
       showcaseRatioDifference: Math.abs((showcaseImage.clientWidth / showcaseImage.clientHeight) - (showcaseImage.naturalWidth / showcaseImage.naturalHeight)),
       showcaseObjectFit: computed(".showcase-slide img").objectFit,
+      navBackground: computed(".nav-shell").backgroundColor,
+      navBackdrop: computed(".nav-shell").backdropFilter,
       contactBackground: computed(".contact-section").backgroundColor,
     };
   });
@@ -62,5 +77,9 @@ test("keeps screenshots proportional and typography readable", async ({ page }) 
   expect(styles.descriptionWeight).toBeGreaterThanOrEqual(400);
   expect(styles.showcaseRatioDifference).toBeLessThan(0.02);
   expect(styles.showcaseObjectFit).toBe("contain");
+  expect(styles.navBackground).not.toBe("rgba(0, 0, 0, 0)");
+  expect(styles.navBackdrop).toContain("blur");
   expect(styles.contactBackground).toBe("rgb(22, 60, 57)");
+  await expect(page.locator(".contact-wordmark")).toHaveAttribute("src", "/brand/wave-momentum-lockup-light.svg");
+  await expect(page.locator(".contact-watermark")).toHaveCount(0);
 });
