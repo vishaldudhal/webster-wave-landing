@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "playwright test"
+    "test": "playwright test",
+    "capture:showcase": "node scripts/capture-wave-showcase.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",

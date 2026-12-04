@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 test("renders the complete product story and navigation", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Growth work, in one rhythm/i })).toBeVisible();
-  await expect(page.locator(".feature-item")).toHaveCount(5);
-  await expect(page.getByText("AI-powered assistance")).toContainText("Planned");
+  await expect(page.getByRole("tab")).toHaveCount(5);
+  await expect(page.getByText("AI creation connection planned")).toBeAttached();
   await expect(page.locator(".audience-grid article")).toHaveCount(4);
   if (page.viewportSize().width < 740) await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("link", { name: "Features", exact: true }).filter({ visible: true }).click();
@@ -27,43 +27,40 @@ test("has no horizontal overflow", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 });
 
-test("presents current WAVE product views without interactive chrome", async ({ page }) => {
+test("presents a compact, accessible product showcase", async ({ page }) => {
   await page.goto("/#features");
-  await expect(page.getByRole("tab")).toHaveCount(0);
-  await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/wave-overview-sidebar-bottom.png");
-  await expect(page.locator(".feature-product img")).toHaveAttribute("src", "/wave-content-studio-sidebar-bottom.png");
-  await expect(page.locator(".frame-bar")).toHaveCount(0);
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(5);
+  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+  await tabs.nth(2).click();
+  await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator('[data-feature-panel="2"]')).toHaveAttribute("aria-hidden", "false");
+  await expect(page.locator('[data-feature-panel="2"] img')).toHaveAttribute("src", "/wave-showcase-plan-content.png");
+  await tabs.nth(2).press("ArrowRight");
+  await expect(tabs.nth(3)).toBeFocused();
+  await expect(tabs.nth(3)).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("button", { name: "Next feature" }).click();
+  await expect(tabs.nth(4)).toHaveAttribute("aria-selected", "true");
 });
 
 test("keeps screenshots proportional and typography readable", async ({ page }) => {
   await page.goto("/");
   const styles = await page.evaluate(() => {
     const computed = (selector) => getComputedStyle(document.querySelector(selector));
-    const overview = document.querySelector(".hero-product img");
-    const contentStudio = document.querySelector(".feature-product img");
+    const showcaseImage = document.querySelector(".showcase-slide img");
     return {
       heroWeight: Number(computed("h1").fontWeight),
       sectionWeight: Number(computed(".section-heading h2").fontWeight),
-      descriptionWeight: Number(computed(".feature-item p").fontWeight),
-      overviewRatioDifference: Math.abs((overview.clientWidth / overview.clientHeight) - (overview.naturalWidth / overview.naturalHeight)),
-      contentRatioDifference: Math.abs((contentStudio.clientWidth / contentStudio.clientHeight) - (contentStudio.naturalWidth / contentStudio.naturalHeight)),
-      overviewObjectFit: computed(".hero-product img").objectFit,
-      overviewWidth: overview.clientWidth,
-      contentWidth: contentStudio.clientWidth,
-      overviewCenterOffset: Math.abs((overview.getBoundingClientRect().left + overview.clientWidth / 2) - window.innerWidth / 2),
-      contentCenterOffset: Math.abs((contentStudio.getBoundingClientRect().left + contentStudio.clientWidth / 2) - window.innerWidth / 2),
+      descriptionWeight: Number(computed(".showcase-copy p").fontWeight),
+      showcaseRatioDifference: Math.abs((showcaseImage.clientWidth / showcaseImage.clientHeight) - (showcaseImage.naturalWidth / showcaseImage.naturalHeight)),
+      showcaseObjectFit: computed(".showcase-slide img").objectFit,
       contactBackground: computed(".contact-section").backgroundColor,
     };
   });
   expect(styles.heroWeight).toBeGreaterThanOrEqual(600);
   expect(styles.sectionWeight).toBeGreaterThanOrEqual(600);
   expect(styles.descriptionWeight).toBeGreaterThanOrEqual(400);
-  expect(styles.overviewRatioDifference).toBeLessThan(0.02);
-  expect(styles.contentRatioDifference).toBeLessThan(0.02);
-  expect(styles.overviewObjectFit).toBe("fill");
-  expect(styles.overviewWidth).toBeLessThanOrEqual(900);
-  expect(styles.contentWidth).toBeLessThanOrEqual(760);
-  expect(styles.overviewCenterOffset).toBeLessThan(2);
-  expect(styles.contentCenterOffset).toBeLessThan(2);
+  expect(styles.showcaseRatioDifference).toBeLessThan(0.02);
+  expect(styles.showcaseObjectFit).toBe("contain");
   expect(styles.contactBackground).toBe("rgb(22, 60, 57)");
 });
